@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parábolas de línea</title>
+<meta name="claude:search" content="Calculadora de parábolas para líneas eléctricas aéreas: flecha de un vano, parámetro de la parábola, pandeo por viento y ángulo para marcar flechas con teodolito. Conductores y fórmulas tomados de hojas de cálculo de una línea de 30 kV. Diseño de cristal tipo Apple con dock inferior, modo claro y oscuro.">
+<style>
+:root{color-scheme:light;--bg1:#dfe7f1;--bg2:#f6f7fa;--ink:#13161b;--mute:#5b6572;--glass:rgba(255,255,255,.66);--fld:rgba(255,255,255,.7);--line:rgba(19,22,27,.1);--acc:#0a7aff;--acc2:#12a3b4;--sh:0 8px 30px rgba(20,30,50,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg1:#080a0e;--bg2:#171b24;--ink:#f1f3f7;--mute:#98a2b1;--glass:rgba(38,44,57,.6);--fld:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--acc:#5eb0ff;--acc2:#4fd1c5;--sh:0 8px 30px rgba(0,0,0,.45)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg1:#080a0e;--bg2:#171b24;--ink:#f1f3f7;--mute:#98a2b1;--glass:rgba(38,44,57,.6);--fld:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--acc:#5eb0ff;--acc2:#4fd1c5;--sh:0 8px 30px rgba(0,0,0,.45)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;color:var(--ink);background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent),linear-gradient(var(--bg2),var(--bg1));font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:28px 16px 130px}
+h1{font:700 34px/1.05 -apple-system,"SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;margin:8px 4px 2px}
+h1 span{color:var(--mute);font-weight:500}
+.sub{margin:0 4px 20px;color:var(--mute);font-size:15px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.glass{-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+label{display:block;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.02em;text-transform:uppercase;margin:0 2px 5px}
+input,select{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--fld);color:var(--ink);font:inherit;font-size:17px;padding:0 13px;outline:none;font-variant-numeric:tabular-nums}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+option{background:var(--bg2);color:var(--ink)}
+.hero{display:flex;align-items:baseline;gap:8px}
+.hero b{font:700 54px/1 -apple-system,"SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero i{font-style:normal;color:var(--mute);font-size:18px}
+.cap{font-size:13px;color:var(--mute);margin:2px 0 12px}
+dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0 12px}
+dt,dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
+dt{color:var(--mute);font-size:15px}dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:190px;display:block}
+.btn{height:44px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;font-size:16px;font-family:inherit;padding:0 16px;width:100%;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.note{font-size:12.5px;color:var(--mute);margin:4px 4px 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 4px;text-align:right;border-top:1px solid var(--line)}th{color:var(--mute);font-size:12px;text-transform:uppercase;border:0}
+th:first-child,td:first-child{text-align:left}
+section{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+[hidden]{display:none!important}
+.dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);margin-bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;gap:4px;padding:6px;border-radius:26px;background:var(--glass);border:1px solid var(--line);box-shadow:0 10px 36px rgba(10,20,40,.22),inset 0 1px 0 rgba(255,255,255,.35)}
+.dock button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;width:84px;padding:9px 0 7px;border-radius:20px;color:var(--mute);font-size:11px;font-weight:600;transition:background .2s,color .2s}
+.dock button[aria-selected="true"]{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){section{animation:none}}
+</style></head><body>
+<main>
+<h1>Parábolas <span>de línea</span></h1>
+<p class="sub">Flechas, parábola del cable y ángulo de marcado. Fórmulas y conductores de tus hojas de cálculo.</p>
+
+<section id="s0">
+ <div class="card glass"><div class="g2">
+  <div class="full"><label for="cab">Conductor</label><select id="cab"></select></div>
+  <div><label for="eds">EDS (%)</label><input id="eds" type="number" inputmode="decimal" step="any" value="9.77"></div>
+  <div><label for="T">Tensión T (daN)</label><input id="T" type="number" inputmode="decimal" step="any"></div>
+  <div class="full"><label for="L">Longitud del vano (m)</label><input id="L" type="number" inputmode="decimal" step="any" value="314"></div>
+ </div></div>
+ <div class="card"><label>Flecha</label><div class="hero"><b id="f">—</b><i>m</i></div><p class="cap" id="eq"></p>
+  <dl><dt>Parámetro k = 2·T / P</dt><dd id="k"></dd><dt>Tensión T</dt><dd id="Tt"></dd><dt>Viento sobre el cable</dt><dd id="w"></dd><dt>Ángulo de oscilación</dt><dd id="ang"></dd><dt>Pandeo (f · sen ángulo)</dt><dd id="pan"></dd></dl></div>
+ <div class="card"><canvas id="cv"></canvas><p class="cap" style="margin:6px 0 0">Perfil del cable entre apoyos (escala vertical exagerada).</p></div>
+ <p class="note">T = EDS × carga de rotura. Flecha = L²·P / (8·T). Si quieres la flecha a otra temperatura, escribe directamente la tensión que da tu tabla de tendido.</p>
+</section>
+
+<section id="s1" hidden>
+ <div class="card glass"><div class="g2">
+  <div><label for="aL">Vano L (m)</label><input id="aL" type="number" inputmode="decimal" step="any" value="410"></div>
+  <div><label for="af">Flecha f (m)</label><input id="af" type="number" inputmode="decimal" step="any" value="19.832"></div>
+  <div><label for="aE">Suelo–amarre E2 (m)</label><input id="aE" type="number" inputmode="decimal" step="any" value="11.5"></div>
+  <div><label for="ah">Altura aparato h (m)</label><input id="ah" type="number" inputmode="decimal" step="any" value="1.76"></div>
+  <div><label for="aD">Desnivel amarres D (m)</label><input id="aD" type="number" inputmode="decimal" step="any" value="43.0246"></div>
+  <div><label for="aC">Caso</label><select id="aC"><option value="2" selected>Caso 2 · β = 100 + φ</option><option value="1">Caso 1 · β = 100 − φ</option></select></div>
+  <div class="full"><button class="btn" id="use">Usar L y flecha de la pestaña Flecha</button></div>
+ </div></div>
+ <div class="card"><label>Ángulo de tangencia β</label><div class="hero"><b id="beta">—</b><i>gon</i></div><p class="cap" id="bdeg"></p>
+  <dl><dt>H = E2 − h</dt><dd id="H"></dd><dt>m = (2·√f − √H)²</dt><dd id="m"></dd><dt>tg φ</dt><dd id="tg"></dd><dt>φ</dt><dd id="phi"></dd></dl></div>
+ <p class="note">Ejemplo por defecto: vano 9022-9021 del Excel de marcado (da β = 110,28). Los ángulos van en gon (100 gon = 90°). El Excel usa el caso 1 o el 2 según el vano; aquí lo eliges tú.</p>
+</section>
+
+<section id="s2" hidden>
+ <div class="card"><label>Flecha según el vano</label><p class="cap" id="tcap"></p>
+  <table><thead><tr><th>Vano (m)</th><th>Flecha (m)</th><th>y = x²/k</th></tr></thead><tbody id="tb"></tbody></table></div>
+ <p class="note">Usa el conductor y la tensión de la pestaña Flecha. En el Excel, la parábola de plantilla es y = x²/k, con x medido desde el centro del vano.</p>
+</section>
+</main>
+
+<nav class="dock glass" role="tablist">
+ <button role="tab" aria-selected="true" data-t="0"><svg viewBox="0 0 24 24"><path d="M3 6c3 14 15 14 18 0"/><path d="M3 4v4M21 4v4"/></svg>Flecha</button>
+ <button role="tab" aria-selected="false" data-t="1"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19L17 7"/><path d="M10 19a6 6 0 0 0-2-4"/></svg>Ángulo</button>
+ <button role="tab" aria-selected="false" data-t="2"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>Tabla</button>
+</nav>
+
+<script>
+// [nombre, peso daN/m, diámetro mm, carga de rotura daN] — hoja CABLES
+const C=[["LA-56",.1891,9.45,1666],["LA-78",.2723,11.34,2359],["LA-95,06",.33,12.6,2880],["100-A1/S1A",.396,13.8,3433],["LA-110",.4327,14,4400],["LA-125",.433,14.31,3750],["LA-145",.5477,15.75,5520],["LA-156,9",.545,16.28,4865],["LA-175",.613,17.28,5600],["LA-180",.6761,17.5,6517],["PIPER",.6965,17.78,7000],["LA-280",.977,21.8,8620],["LARL-280",.93,21.8,8720],["LA-380",1.275,25.38,10870],["LA-455",1.521,27.72,12700]];
+const $=id=>document.getElementById(id),R=Math.PI/180;
+const F=(x,d=2)=>isFinite(x)?x.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+$("cab").innerHTML=C.map((c,i)=>`<option${i==1?" selected":""}>${c[0]}</option>`).join("");
+const cab=()=>C[$("cab").selectedIndex];
+let cur={f:0,k:0,L:0};
+function syncT(){$("T").value=(+$("eds").value*cab()[3]/100).toFixed(2)}
+function calc(){
+ const c=cab(),P=c[1],L=+$("L").value,T=+$("T").value;
+ const f=L*L*P/(8*T),k=2*T/P;
+ const wp=(c[2]<=16?60:50)*c[2]/1000,ang=Math.atan(wp/P)/R;
+ cur={f,k,L,T,c};
+ $("f").textContent=F(f);$("eq").textContent="y = x² / "+F(k,1);
+ $("k").textContent=F(k,1);$("Tt").textContent=F(T)+" daN";$("w").textContent=F(wp,4)+" daN/m";
+ $("ang").textContent=F(ang)+"°";$("pan").textContent=F(f*Math.sin(ang*R))+" m";
+ draw();table();
+}
+function draw(){
+ const cv=$("cv"),d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
+ cv.width=w*d;cv.height=h*d;const x=cv.getContext("2d");x.scale(d,d);
+ const s=getComputedStyle(document.documentElement),acc=s.getPropertyValue("--acc"),mu=s.getPropertyValue("--mute");
+ const {f,L}=cur;if(!(f>0&&L>0))return;
+ const m=26,top=26,sx=(w-2*m)/L,sy=(h-top-46)/f;
+ x.strokeStyle=mu;x.lineWidth=2;x.lineCap="round";
+ [m,w-m].forEach(px=>{x.beginPath();x.moveTo(px,top-14);x.lineTo(px,h-18);x.stroke()});
+ x.beginPath();for(let i=0;i<=120;i++){const u=i/120,px=m+u*(w-2*m),py=top+f*sy*(1-Math.pow(2*u-1,2));i?x.lineTo(px,py):x.moveTo(px,py)}
+ x.strokeStyle=acc;x.lineWidth=3;x.stroke();
+ x.setLineDash([4,4]);x.lineWidth=1;x.strokeStyle=mu;x.beginPath();x.moveTo(w/2,top);x.lineTo(w/2,top+f*sy);x.stroke();x.setLineDash([]);
+ x.fillStyle=mu;x.font="600 12px -apple-system,Segoe UI,sans-serif";x.textAlign="left";x.fillText("f = "+F(f)+" m",w/2+8,top+f*sy/2+4);
+ x.textAlign="center";x.fillText(F(L,0)+" m",w/2,h-4);
+}
+function table(){
+ const {k,T,c}=cur;$("tcap").textContent=c[0]+" · T = "+F(T)+" daN · k = "+F(k,1);
+ let r="";for(let L=100;L<=400;L+=50)r+=`<tr><td>${L}</td><td><b>${F(L*L/(4*k))}</b></td><td>x² / ${F(k,1)}</td></tr>`;
+ $("tb").innerHTML=r;
+}
+function ang(){
+ const L=+$("aL").value,f=+$("af").value,H=+$("aE").value-+$("ah").value,D=+$("aD").value,cs=+$("aC").value;
+ const m=Math.pow(2*Math.sqrt(f)-Math.sqrt(H),2);
+ const tg=(cs==1?H+D-m:m+D-H)/L,phi=Math.atan(tg)*200/Math.PI,beta=cs==1?100-phi:100+phi;
+ $("beta").textContent=F(beta,3);$("bdeg").textContent="= "+F(beta*.9,3)+"° · φ = "+F(phi,3)+" gon";
+ $("H").textContent=F(H,3)+" m";$("m").textContent=F(m,3);$("tg").textContent=F(tg,5);$("phi").textContent=F(phi,3)+" gon";
+}
+$("cab").onchange=()=>{syncT();calc()};
+$("eds").oninput=()=>{syncT();calc()};
+$("T").oninput=()=>{$("eds").value=(+$("T").value/cab()[3]*100).toFixed(2);calc()};
+$("L").oninput=calc;
+["aL","af","aE","ah","aD","aC"].forEach(i=>$(i).oninput=ang);
+$("use").onclick=()=>{$("aL").value=cur.L;$("af").value=cur.f.toFixed(3);ang()};
+document.querySelectorAll(".dock button").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll(".dock button").forEach(o=>o.setAttribute("aria-selected",o===b));
+ [0,1,2].forEach(i=>$("s"+i).hidden=i!=b.dataset.t);draw();scrollTo(0,0)});
+addEventListener("resize",draw);matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
+syncT();calc();ang();
+</script></body></html>
