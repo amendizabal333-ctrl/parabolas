@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parábolas de línea</title>
-<meta name="claude:search" content="Calculadora de parábolas para líneas eléctricas aéreas: flecha de un vano, parámetro de la parábola, pandeo por viento y ángulo para marcar flechas con teodolito. Conductores y fórmulas tomados de hojas de cálculo de una línea de 30 kV. Diseño de cristal tipo Apple con dock inferior, modo claro y oscuro.">
+<title>Parábolas de línea 2</title>
+<meta name="claude:search" content="Calculadora para marcar las flechas de los conductores de una línea eléctrica aérea por el ángulo, colocado el aparato en la torre. Introduces conductor, vano, EDS, temperatura, alturas y ángulos de comprobación del terreno, y calcula los ángulos de tangencia beta de los hilos inferior, central y superior. Diseño de cristal tipo Apple con dock inferior, claro y oscuro.">
 <style>
 :root{color-scheme:light;--bg1:#dfe7f1;--bg2:#f6f7fa;--ink:#13161b;--mute:#5b6572;--glass:rgba(255,255,255,.66);--fld:rgba(255,255,255,.7);--line:rgba(19,22,27,.1);--acc:#0a7aff;--acc2:#12a3b4;--sh:0 8px 30px rgba(20,30,50,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg1:#080a0e;--bg2:#171b24;--ink:#f1f3f7;--mute:#98a2b1;--glass:rgba(38,44,57,.6);--fld:rgba(255,255,255,.07);--line:rgba(255,255,255,.12);--acc:#5eb0ff;--acc2:#4fd1c5;--sh:0 8px 30px rgba(0,0,0,.45)}}
@@ -16,132 +16,136 @@ h1 span{color:var(--mute);font-weight:500}
 .sub{margin:0 4px 20px;color:var(--mute);font-size:15px}
 .card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
 .glass{-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%)}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.full{grid-column:1/-1}
+h2{font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.04em;text-transform:uppercase;margin:0 2px 12px}
 label{display:block;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.02em;text-transform:uppercase;margin:0 2px 5px}
 input,select{width:100%;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--fld);color:var(--ink);font:inherit;font-size:17px;padding:0 13px;outline:none;font-variant-numeric:tabular-nums}
 input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
 option{background:var(--bg2);color:var(--ink)}
-.hero{display:flex;align-items:baseline;gap:8px}
-.hero b{font:700 54px/1 -apple-system,"SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero i{font-style:normal;color:var(--mute);font-size:18px}
-.cap{font-size:13px;color:var(--mute);margin:2px 0 12px}
-dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0 12px}
-dt,dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
-dt{color:var(--mute);font-size:15px}dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-canvas{width:100%;height:190px;display:block}
-.btn{height:44px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;font-size:16px;font-family:inherit;padding:0 16px;width:100%;cursor:pointer}
-.btn:active{transform:scale(.98)}
+.fig{background:#fff;border-radius:16px;padding:8px}.fig img{width:100%;display:block}
+.arm{display:flex;gap:14px;align-items:stretch}.arm .fig{flex:0 0 112px;padding:6px}.arm .in{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:12px 0 4px}
+.cap{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.big{text-align:center}.big label{text-align:center}
+.big b{display:block;font:700 34px/1.1 -apple-system,"SF Pro Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.big i{font-style:normal;color:var(--mute);font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:14px}
+th,td{padding:9px 4px;text-align:right;border-top:1px solid var(--line);font-size:15px}th{color:var(--mute);font-size:11px;text-transform:uppercase;border:0}
+th:first-child,td:first-child{text-align:left;color:var(--mute)}td{font-weight:600}td:first-child{font-weight:400}
 .note{font-size:12.5px;color:var(--mute);margin:4px 4px 0}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:10px 4px;text-align:right;border-top:1px solid var(--line)}th{color:var(--mute);font-size:12px;text-transform:uppercase;border:0}
-th:first-child,td:first-child{text-align:left}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.tg div{background:var(--fld);border:1px solid var(--line);border-radius:16px;padding:10px 6px;text-align:center}
+.tg small{display:block;font-size:12px;color:var(--mute);font-weight:600}
+.tg b{font-size:23px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tg .z{color:var(--acc);font-size:11px;margin-top:2px}
+.tg .hl{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+th.sec{text-align:left;color:var(--acc);padding-top:18px;font-size:12px}
 section{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}
 [hidden]{display:none!important}
 .dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);margin-bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;gap:4px;padding:6px;border-radius:26px;background:var(--glass);border:1px solid var(--line);box-shadow:0 10px 36px rgba(10,20,40,.22),inset 0 1px 0 rgba(255,255,255,.35)}
-.dock button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;width:84px;padding:9px 0 7px;border-radius:20px;color:var(--mute);font-size:11px;font-weight:600;transition:background .2s,color .2s}
+.dock button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:96px;padding:9px 14px 7px;white-space:nowrap;border-radius:20px;color:var(--mute);font-size:11px;font-weight:600;transition:background .2s,color .2s}
 .dock button[aria-selected="true"]{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
 .dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:reduce){section{animation:none}}
 </style></head><body>
 <main>
-<h1>Parábolas <span>de línea</span></h1>
-<p class="sub">Flechas, parábola del cable y ángulo de marcado. Fórmulas y conductores de tus hojas de cálculo.</p>
+<h1>Parábolas <span>de línea 2</span></h1>
+<p class="sub">Marcado de flechas «por el ángulo», con el aparato colocado en la torre.</p>
 
 <section id="s0">
- <div class="card glass"><div class="g2">
+ <div class="card glass"><h2>Vano</h2><div class="g2">
   <div class="full"><label for="cab">Conductor</label><select id="cab"></select></div>
+  <div><label for="L">Vano (m)</label><input id="L" type="number" inputmode="decimal" step="any" value="314"></div>
+  <div><label for="zona">Zona</label><select id="zona"><option>A</option><option>B</option><option>C</option></select></div>
   <div><label for="eds">EDS (%)</label><input id="eds" type="number" inputmode="decimal" step="any" value="9.77"></div>
-  <div><label for="T">Tensión T (daN)</label><input id="T" type="number" inputmode="decimal" step="any"></div>
-  <div class="full"><label for="L">Longitud del vano (m)</label><input id="L" type="number" inputmode="decimal" step="any" value="314"></div>
+  <div><label for="th">Temperatura medición (°C)</label><input id="th" type="number" inputmode="decimal" step="any" value="17"></div>
  </div></div>
- <div class="card"><label>Flecha</label><div class="hero"><b id="f">—</b><i>m</i></div><p class="cap" id="eq"></p>
-  <dl><dt>Parámetro k = 2·T / P</dt><dd id="k"></dd><dt>Tensión T</dt><dd id="Tt"></dd><dt>Viento sobre el cable</dt><dd id="w"></dd><dt>Ángulo de oscilación</dt><dd id="ang"></dd><dt>Pandeo (f · sen ángulo)</dt><dd id="pan"></dd></dl></div>
- <div class="card"><canvas id="cv"></canvas><p class="cap" style="margin:6px 0 0">Perfil del cable entre apoyos (escala vertical exagerada).</p></div>
- <p class="note">T = EDS × carga de rotura. Flecha = L²·P / (8·T). Si quieres la flecha a otra temperatura, escribe directamente la tensión que da tu tabla de tendido.</p>
+
+ <div class="card"><h2>Esquema</h2><div class="fig"><img alt="Casos 1 y 2: flecha f, desnivel D, altura H, altura del aparato h, vano L y ángulos φ y β" src="data:image/png;base64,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"></div>
+  <p class="cap">Caso 1 y caso 2 del Excel. La calculadora elige el caso sola.</p></div>
+
+ <div class="card glass"><h2>Alturas y armado</h2><div class="g2">
+  <div><label for="E2">Suelo–amarre E2 (m)</label><input id="E2" type="number" inputmode="decimal" step="any" value="13.93"></div>
+  <div><label for="h">Altura aparato h (m)</label><input id="h" type="number" inputmode="decimal" step="any" value="1.695"></div></div>
+  <div class="arm" style="margin-top:14px"><div class="fig"><img alt="Armado con tres hilos: superior, central e inferior" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK0AAACyBAMAAADCAVI+AAAAGFBMVEX////09PTf39/S0tLExMSlpaVZWVkAAABz35ioAAAAf0lEQVR42u3aOwqAMBBAwU1AvK6N9/CE3sNG7a0iGr/zykAmsOWSCEmS9NXS9qDtyi9Pw9Hnm37nhVxpDlwul8vlcrlcLpd7sTtXchfz5XK53He4N+/lsr0cl8vlcrlcLpfL5XK5XC6Xe172fVzuf9xkDlwul8vlFv9jGkN6XisH5wxj8RFr/gAAAABJRU5ErkJggg=="></div>
+   <div class="in"><div><label for="sSC">Superior–central (m)</label><input id="sSC" type="number" inputmode="decimal" step="any" value="0"></div>
+   <div><label for="sCI">Central–inferior (m)</label><input id="sCI" type="number" inputmode="decimal" step="any" value="0"></div></div></div>
+  <p class="cap">E2 es la altura del hilo inferior. El central y el superior suben lo que indiques aquí.</p></div>
+
+ <div class="card glass"><h2>Ángulo comprobación terreno (gon)</h2><div class="g3">
+  <div><label for="a0">Inferior</label><input id="a0" type="number" inputmode="decimal" step="any" value="107.363"></div>
+  <div><label for="a1">Central</label><input id="a1" type="number" inputmode="decimal" step="any" value="107.134"></div>
+  <div><label for="a2">Superior</label><input id="a2" type="number" inputmode="decimal" step="any" value="95.1107"></div></div></div>
+
+ <div class="card"><h2 style="text-transform:none;white-space:pre">Angulos de tangencia  β</h2><div class="g3 big">
+  <div><label>Inferior</label><b id="b0">—</b></div><div><label>Central</label><b id="b1">—</b></div><div><label>Superior</label><b id="b2">—</b></div></div></div>
+ <p class="note">Ángulos en gon (100 gon = 90°). La zona no entra en ninguna fórmula del Excel: es solo informativa.</p>
 </section>
 
 <section id="s1" hidden>
- <div class="card glass"><div class="g2">
-  <div><label for="aL">Vano L (m)</label><input id="aL" type="number" inputmode="decimal" step="any" value="410"></div>
-  <div><label for="af">Flecha f (m)</label><input id="af" type="number" inputmode="decimal" step="any" value="19.832"></div>
-  <div><label for="aE">Suelo–amarre E2 (m)</label><input id="aE" type="number" inputmode="decimal" step="any" value="11.5"></div>
-  <div><label for="ah">Altura aparato h (m)</label><input id="ah" type="number" inputmode="decimal" step="any" value="1.76"></div>
-  <div><label for="aD">Desnivel amarres D (m)</label><input id="aD" type="number" inputmode="decimal" step="any" value="43.0246"></div>
-  <div><label for="aC">Caso</label><select id="aC"><option value="2" selected>Caso 2 · β = 100 + φ</option><option value="1">Caso 1 · β = 100 − φ</option></select></div>
-  <div class="full"><button class="btn" id="use">Usar L y flecha de la pestaña Flecha</button></div>
+ <div class="card glass"><h2>Datos</h2><div class="g2">
+  <div class="full"><label for="cab2">Conductor</label><select id="cab2"></select></div>
+  <div><label for="eds2">EDS (%)</label><input id="eds2" type="number" inputmode="decimal" step="any" value="9.77"></div>
+  <div><label for="vm">Vano medio (m)</label><input id="vm" type="number" inputmode="decimal" step="any" value="150"></div>
  </div></div>
- <div class="card"><label>Ángulo de tangencia β</label><div class="hero"><b id="beta">—</b><i>gon</i></div><p class="cap" id="bdeg"></p>
-  <dl><dt>H = E2 − h</dt><dd id="H"></dd><dt>m = (2·√f − √H)²</dt><dd id="m"></dd><dt>tg φ</dt><dd id="tg"></dd><dt>φ</dt><dd id="phi"></dd></dl></div>
- <p class="note">Ejemplo por defecto: vano 9022-9021 del Excel de marcado (da β = 110,28). Los ángulos van en gon (100 gon = 90°). El Excel usa el caso 1 o el 2 según el vano; aquí lo eliges tú.</p>
-</section>
-
-<section id="s2" hidden>
- <div class="card"><label>Flecha según el vano</label><p class="cap" id="tcap"></p>
-  <table><thead><tr><th>Vano (m)</th><th>Flecha (m)</th><th>y = x²/k</th></tr></thead><tbody id="tb"></tbody></table></div>
- <p class="note">Usa el conductor y la tensión de la pestaña Flecha. En el Excel, la parábola de plantilla es y = x²/k, con x medido desde el centro del vano.</p>
+ <div class="card"><h2>Flechas de tendido (m)</h2><div class="tg" id="tg"></div></div>
+ <div class="card"><h2>Otros datos del vano</h2><div id="tb2"></div></div>
+ <p class="note">Las flechas son a2·P / (8·T), con la tensión de cada temperatura sacada de la tensión a 15 °C (EDS × carga de rotura). En el coeficiente de seguridad, «—» significa que la tensión supera la carga de rotura entre 2,5, y el Excel deja esa celda vacía.</p>
 </section>
 </main>
 
 <nav class="dock glass" role="tablist">
- <button role="tab" aria-selected="true" data-t="0"><svg viewBox="0 0 24 24"><path d="M3 6c3 14 15 14 18 0"/><path d="M3 4v4M21 4v4"/></svg>Flecha</button>
- <button role="tab" aria-selected="false" data-t="1"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19L17 7"/><path d="M10 19a6 6 0 0 0-2-4"/></svg>Ángulo</button>
- <button role="tab" aria-selected="false" data-t="2"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>Tabla</button>
+ <button role="tab" aria-selected="true" data-t="0"><svg viewBox="0 0 24 24"><path d="M4 19h16M4 19L17 7"/><path d="M10 19a6 6 0 0 0-2-4"/></svg>Marcado de flechas</button>
+ <button role="tab" aria-selected="false" data-t="1"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>Tabla de tendidos</button>
 </nav>
 
 <script>
-// [nombre, peso daN/m, diámetro mm, carga de rotura daN] — hoja CABLES
-const C=[["LA-56",.1891,9.45,1666],["LA-78",.2723,11.34,2359],["LA-95,06",.33,12.6,2880],["100-A1/S1A",.396,13.8,3433],["LA-110",.4327,14,4400],["LA-125",.433,14.31,3750],["LA-145",.5477,15.75,5520],["LA-156,9",.545,16.28,4865],["LA-175",.613,17.28,5600],["LA-180",.6761,17.5,6517],["PIPER",.6965,17.78,7000],["LA-280",.977,21.8,8620],["LARL-280",.93,21.8,8720],["LA-380",1.275,25.38,10870],["LA-455",1.521,27.72,12700]];
-const $=id=>document.getElementById(id),R=Math.PI/180;
-const F=(x,d=2)=>isFinite(x)?x.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
-$("cab").innerHTML=C.map((c,i)=>`<option${i==1?" selected":""}>${c[0]}</option>`).join("");
-const cab=()=>C[$("cab").selectedIndex];
-let cur={f:0,k:0,L:0};
-function syncT(){$("T").value=(+$("eds").value*cab()[3]/100).toFixed(2)}
+// [nombre, E, S, P, d, carga de rotura, coef. dilatación] — tabla de conductores del Excel
+const C=[["100-A1/S1A",7900.0,116.7,0.396,13.8,3433.0,1.91e-05],["LA-110",8200.0,116.2,0.4327,14.0,4400.0,1.78e-05],["LA-180",8200.0,181.6,0.6761,17.5,6517.0,1.78e-05],["LA-95,06",8000.0,95.06,0.33,12.6,2880.0,1.8e-05],["LA-78",8100.0,78.6,0.2723,11.34,2359.0,1.91e-05],["LA-380",7000.0,381.0,1.275,25.38,10870.0,1.93e-05],["LA-125",8100.0,125.1,0.433,14.31,3750.0,1.91e-05],["LA-145",8200.0,147.1,0.5477,15.75,5520.0,1.78e-05],["PIPER",8200.0,187.48,0.6965,17.78,7000.0,1.78e-05],["LA-280",7700.0,281.1,0.9766,21.8,8422.0,1.89e-05],["LA-156,9",8400.0,156.9,0.545,16.28,4865.0,1.9e-05],["Hawk",7800.0,281.1,0.975,21.8,8730.0,1.87e-05],["T-50",6000.0,54.6,0.81,32.0,1660.0,2.3e-05],["LA-80",8200.0,74.4,0.277,11.2,2839.0,1.78e-05],["DHVS-50",15000.0,50.0,3.75,72.0,6400.0,1.15e-05],["DHVS-95",15000.0,50.0,4.55,78.0,6400.0,1.15e-05],["DHVS-150",15000.0,50.0,5.5,85.0,6400.0,1.15e-05]];
+const $=id=>document.getElementById(id),N=id=>parseFloat($(id).value);
+const F=(x,d=3)=>isFinite(x)?x.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d}):"—";
+$("cab").innerHTML=C.map(c=>`<option>${c[0]}</option>`).join("");
+$("cab").value="LA-78";
+function tension(c,L,eds,th,w){
+ const [,E,S,P,,Q,al]=c,T0=eds*Q/100,K=L*L*E*S/24,B=K*Math.pow(w||P,2),A=K*P*P/(T0*T0)+E*S*al*(th-15)-T0;
+ let lo=1e-6,hi=1e7;for(let i=0;i<200;i++){const T=(lo+hi)/2;(T*T*T+A*T*T-B<0)?lo=T:hi=T}
+ return (lo+hi)/2;
+}
 function calc(){
- const c=cab(),P=c[1],L=+$("L").value,T=+$("T").value;
- const f=L*L*P/(8*T),k=2*T/P;
- const wp=(c[2]<=16?60:50)*c[2]/1000,ang=Math.atan(wp/P)/R;
- cur={f,k,L,T,c};
- $("f").textContent=F(f);$("eq").textContent="y = x² / "+F(k,1);
- $("k").textContent=F(k,1);$("Tt").textContent=F(T)+" daN";$("w").textContent=F(wp,4)+" daN/m";
- $("ang").textContent=F(ang)+"°";$("pan").textContent=F(f*Math.sin(ang*R))+" m";
- draw();table();
+ const c=C[$("cab").selectedIndex],L=N("L"),eds=N("eds"),th=N("th"),h=N("h");
+ const T=tension(c,L,eds,th),f=L*L*c[3]/(8*T);
+ const e=[N("E2")];e[1]=e[0]+N("sCI");e[2]=e[1]+N("sSC");
+ for(let i=0;i<3;i++){
+  const H=e[i]-h,tv=Math.tan((100-N("a"+i))*Math.PI/200)*L,D=Math.abs(tv+h-e[i]);
+  const caso=H>=tv?2:1,m=Math.pow(2*Math.sqrt(f)-Math.sqrt(H),2);
+  const tg=caso==1?(H+D-m)/L:(m+D-H)/L,phi=Math.atan(tg)*180/Math.PI/.9,beta=caso==1?100-phi:100+phi;
+  $("b"+i).textContent=F(beta);
+ }
 }
-function draw(){
- const cv=$("cv"),d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;if(!w)return;
- cv.width=w*d;cv.height=h*d;const x=cv.getContext("2d");x.scale(d,d);
- const s=getComputedStyle(document.documentElement),acc=s.getPropertyValue("--acc"),mu=s.getPropertyValue("--mute");
- const {f,L}=cur;if(!(f>0&&L>0))return;
- const m=26,top=26,sx=(w-2*m)/L,sy=(h-top-46)/f;
- x.strokeStyle=mu;x.lineWidth=2;x.lineCap="round";
- [m,w-m].forEach(px=>{x.beginPath();x.moveTo(px,top-14);x.lineTo(px,h-18);x.stroke()});
- x.beginPath();for(let i=0;i<=120;i++){const u=i/120,px=m+u*(w-2*m),py=top+f*sy*(1-Math.pow(2*u-1,2));i?x.lineTo(px,py):x.moveTo(px,py)}
- x.strokeStyle=acc;x.lineWidth=3;x.stroke();
- x.setLineDash([4,4]);x.lineWidth=1;x.strokeStyle=mu;x.beginPath();x.moveTo(w/2,top);x.lineTo(w/2,top+f*sy);x.stroke();x.setLineDash([]);
- x.fillStyle=mu;x.font="600 12px -apple-system,Segoe UI,sans-serif";x.textAlign="left";x.fillText("f = "+F(f)+" m",w/2+8,top+f*sy/2+4);
- x.textAlign="center";x.fillText(F(L,0)+" m",w/2,h-4);
-}
-function table(){
- const {k,T,c}=cur;$("tcap").textContent=c[0]+" · T = "+F(T)+" daN · k = "+F(k,1);
- let r="";for(let L=100;L<=400;L+=50)r+=`<tr><td>${L}</td><td><b>${F(L*L/(4*k))}</b></td><td>x² / ${F(k,1)}</td></tr>`;
- $("tb").innerHTML=r;
-}
-function ang(){
- const L=+$("aL").value,f=+$("af").value,H=+$("aE").value-+$("ah").value,D=+$("aD").value,cs=+$("aC").value;
- const m=Math.pow(2*Math.sqrt(f)-Math.sqrt(H),2);
- const tg=(cs==1?H+D-m:m+D-H)/L,phi=Math.atan(tg)*200/Math.PI,beta=cs==1?100-phi:100+phi;
- $("beta").textContent=F(beta,3);$("bdeg").textContent="= "+F(beta*.9,3)+"° · φ = "+F(phi,3)+" gon";
- $("H").textContent=F(H,3)+" m";$("m").textContent=F(m,3);$("tg").textContent=F(tg,5);$("phi").textContent=F(phi,3)+" gon";
-}
-$("cab").onchange=()=>{syncT();calc()};
-$("eds").oninput=()=>{syncT();calc()};
-$("T").oninput=()=>{$("eds").value=(+$("T").value/cab()[3]*100).toFixed(2);calc()};
-$("L").oninput=calc;
-["aL","af","aE","ah","aD","aC"].forEach(i=>$(i).oninput=ang);
-$("use").onclick=()=>{$("aL").value=cur.L;$("af").value=cur.f.toFixed(3);ang()};
+document.querySelectorAll("#s0 input,#s0 select").forEach(el=>el.oninput=calc);
 document.querySelectorAll(".dock button").forEach(b=>b.onclick=()=>{
  document.querySelectorAll(".dock button").forEach(o=>o.setAttribute("aria-selected",o===b));
- [0,1,2].forEach(i=>$("s"+i).hidden=i!=b.dataset.t);draw();scrollTo(0,0)});
-addEventListener("resize",draw);matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
-syncT();calc();ang();
+ [0,1].forEach(i=>$("s"+i).hidden=i!=b.dataset.t);scrollTo(0,0)});
+calc();
+// Conductores de la hoja CABLES del Excel de separación [nombre, E, S, P, d, carga de rotura, dilatación]
+const C2=[["LA-56",8100.0,54.6,0.1891,9.45,1666.0,1.91e-05],["LA-78",8100.0,78.6,0.2723,11.34,2359.0,1.91e-05],["LA-95,06",8000.0,95.06,0.33,12.6,2880.0,1.8e-05],["100-A1/S1A",7900.0,116.7,0.396,13.8,3433.0,1.91e-05],["LA-110",8200.0,116.2,0.4327,14.0,4400.0,1.78e-05],["LA-125",8100.0,125.1,0.433,14.31,3750.0,1.91e-05],["LA-145",8200.0,147.1,0.5477,15.75,5520.0,1.78e-05],["LA-156,9",8400.0,156.9,0.545,16.28,4865.0,1.9e-05],["LA-175",7700.0,176.7,0.613,17.28,5600.0,1.89e-05],["LA-180",8200.0,181.6,0.6761,17.5,6517.0,1.78e-05],["PIPER",8200.0,187.48,0.6965,17.78,7000.0,1.78e-05],["LA-280",7700.0,281.1,0.977,21.8,8620.0,1.89e-05],["LARL-280",7200.0,281.1,0.93,21.8,8720.0,1.91e-05],["LA-380",7000.0,381.0,1.275,25.38,10870.0,1.93e-05],["LA-455",7000.0,454.5,1.521,27.72,12700.0,1.93e-05],["OPGW 4x6",17480.0,59.0,0.48,12.7,7600.0,1.4e-05],["OPGW-14",10700.0,102.2,0.57,14.0,8000.0,1.49e-05],["OPGW-24",17300.0,80.0,0.65,15.1,10000.0,1.39e-05],["FOADK 16-80(P)",9705.0,34.0,0.2002,16.0,8716.0,1.2e-05],["FOADK 16-80(A)",9521.0,32.7,0.2,16.0,8550.0,1.2e-07],["FOADK 24",10000.0,34.0,0.21,16.2,5000.0,7e-07],["FIBRA",9521.0,201.1,0.2002,16.0,2000.0,1.202e-07],["Cu-16",10300.0,16.0,0.143,5.1,672.0,1.7e-05],["Cu-25",10300.0,25.0,0.227,6.42,1052.0,1.7e-05],["CU-35",10301.0,34.9,0.317,7.56,1342.0,1.7e-05],["CU-50",11000.0,50.0,0.453,9.15,2070.0,1.7e-05],["Cu-70",10300.0,70.3,0.637,10.85,2884.0,1.7e-05],["CU-100",10300.0,100.0,0.91,12.95,3800.0,1.7e-05],["CU-150",10300.0,152.0,1.38,16.0,6384.0,1.71e-05],["Ac-50",19500.0,48.49,0.39,8.91,6300.0,1.15e-05],["Ac-53",21000.0,53.0,0.45,9.5,6670.0,1.2e-05],["LAC-28",10800.0,32.37,0.1454,6.71,1670.0,1.58e-05],["RHVS-50(12/20)",15000.0,50.0,3.75,70.64,6400.0,1.1e-05],["RHVS-95(12/20)",15000.0,50.0,4.464,76.52,6400.0,1.1e-05],["RHVS-150(12/20)",15000.0,50.0,5.5,83.38,6400.0,1.1e-05],["RHVS-95(18/30)",15000.0,50.0,5.396,88.0,6400.0,1.11e-05],["RHVS-150(18/30)",15000.0,50.0,6.377,95.0,6400.0,1.11e-05],["DHVS-3x50+1H16",15000.0,50.0,3.679,72.0,6400.0,1.1e-05],["GTACSR",20590.0,265.0,1.094,22.6,11104.0,1.1e-05],["OPPC5032",7494.0,155.7,0.558,17.1,4385.0,1.99e-05],["OPPC5042",7505.0,118.8,0.438,15.3,3344.0,1.99e-05],["D-56",6000.0,54.6,0.149,9.45,1636.0,2.3e-05],["D-40",6000.0,43.1,0.118,8.4,1293.0,2.3e-05],["T-95-30",15000.0,50.0,5.396,88.0,6400.0,1.1e-05],["RZ-3x25 Al/29,5Alm",6319.66,29.5,0.399,23.0,886.791,2.3e-05],["RZ-3x50 Al/29,5 Alm",6319.66,29.5,0.644,30.0,886.791,2.3e-05],["RZ-3x25 Al/54,6Alm",6319.66,54.6,0.54,31.0,1692.038,2.3e-05],["RZ-3x50 Al/54,6 Alm",6319.66,54.6,0.77,35.0,1692.038,2.3e-05],["RZ-3x95 Al/54,6 Alm",6319.66,54.6,1.26,43.0,1692.038,2.3e-05],["RZ-3x150 Al/80 Alm",6319.66,80.0,1.81,51.0,2038.6,2.3e-05],["T-3x95+1x50",19000.0,53.8,4.922,90.44,6650.0,1.15e-05],["T-3x50",6200.0,54.6,0.81,37.6,1660.0,2.3e-05],["T-3x150 +80Alm",6200.0,75.5,1.81,50.04,2000.0,2.3e-05],["T-3x150 /95 AL+22Ac",18500.0,22.0,2.202,44.6,2800.0,1.15e-05]],T2=[40,35,30,25,20,15,10,5,0,-10];
+$("cab2").innerHTML=C2.map(c=>`<option>${c[0]}</option>`).join("");$("cab2").value="LA-78";
+function calc2(){
+ const c=C2[$("cab2").selectedIndex],eds=N("eds2"),a=N("vm"),P=c[3],d=c[4],Q=c[5];
+ const wv=Math.hypot((d<=16?.06:.05)*d,P),wb=.18*Math.sqrt(d)+P,wc=.36*Math.sqrt(d)+P;
+ const fl=(th,w)=>a*a*w/(8*tension(c,a,eds,th,w));
+ $("tg").innerHTML=T2.map(t=>`<div><small>${F(t,0)} °C</small><b>${F(fl(t,P))}</b>${t==15?'<small class="z">ZONA A B</small>':t==10?'<small class="z">ZONA C</small>':''}</div>`).join("");
+ const Tt=(th,w)=>tension(c,a,eds,th,w);
+ const tm=[[-5,wv],[-15,wb],[-20,wc]].map(([th,w])=>{const T=Tt(th,w);return [F(T,2),T>Q/2.5?"—":F(Q/T,2)]});
+ const mf=[[15,wv],[50,P],[0,wb],[0,wc]].map(([th,w])=>{const T=Tt(th,w);return [T,a*a*w/(8*T)]});
+ const nf=[-5,-15,-20].map(th=>{const T=Tt(th,P);return [T,a*a*P/(8*T)]});
+ const k=f=>F(Math.pow(a/2,2)/f,1),mx=Math.max(mf[0][1],mf[1][1]),F2=x=>[F(x[0],2),F(x[1])];
+ const tb=(h,hs,rows)=>`<table><thead><tr><th class="sec">${h}</th>${hs.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ $("tb2").innerHTML=
+  tb("TENSION MAXIMA",["T","C.s."],[["A · −5 ºC +V",...tm[0]],["B · −15 ºC +H · 180 V d",...tm[1]],["C · −20 ºC +H · 360 V d",...tm[2]]])+
+  tb("MAXIMA FLECHA",["T","F"],[["A-B-C · 15 ºC · Viento",...F2(mf[0])],["A-B-C · 50 ºC",...F2(mf[1])],["B · 0 ºH · 180 V d",...F2(mf[2])],["C · 0 ºH · 360 V d",...F2(mf[3])]])+
+  tb("MINIMA FLECHA",["T","F"],[["A · −5 ºC",...F2(nf[0])],["B · −15 ºC",...F2(nf[1])],["C · −20 ºC",...F2(nf[2])]])+
+  tb("PARABOLAS · DISTRIB. de apoyos",["y = x²/k"],[["A",k(mx)],["B",k(mx)],["C",k(Math.max(mf[3][1],mf[1][1]))],["MINIMO A",k(nf[0][1])],["MINIMO B",k(nf[1][1])],["MINIMO C",k(nf[2][1])]]);
+}
+document.querySelectorAll("#s1 input,#s1 select").forEach(el=>el.oninput=calc2);
+calc2();
 </script></body></html>
